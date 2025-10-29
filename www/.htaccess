@@ -1,0 +1,27 @@
+# Enable rewriting
+RewriteEngine On
+
+# Protect sensitive files
+<FilesMatch "\.(htaccess|htpasswd|ini|phps|log|bak)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Protect config directory
+<IfModule mod_rewrite.c>
+    RewriteRule ^config/ - [F,L]
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Handle PHP errors
+php_flag display_errors Off
+php_value error_reporting E_ALL
+php_value error_log logs/error.log
+
+# Set default character set
+AddDefaultCharset UTF-8
+
+# Enable PHP short tags
+php_flag short_open_tag on
